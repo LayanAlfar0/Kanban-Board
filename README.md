@@ -1,70 +1,91 @@
-# Getting Started with Create React App
+# 📝 Kanban Board
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+![React](https://img.shields.io/badge/React-18-blue)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-## Available Scripts
+A simple Kanban Board built with **React**, supporting task creation, editing, deletion, search, moving tasks between columns, and persistence using **localStorage**.
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## 📌 Table of Contents
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- [Setup](#setup)
+- [Features](#features)
+- [Key Decisions](#key-decisions)
+- [Improvements With More Time](#improvements-with-more-time)
+- [Notes](#notes)
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## 🚀 Setup
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+1. **Clone the repository**
+```bash
+git clone <your-repo-url>
+cd <your-repo-folder>
+``````
+2. **Install dependencies**
+``````
+npm install
+# or
+yarn install
+``````
+3. **Run the app**
 
-### `npm run build`
+``````
+npm start
+# or
+yarn start
+``````
+Open http://localhost:3000 in your browser.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+**🛠 Features**
+``````
+- Add, edit, and delete tasks
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- Move tasks between columns (To Do, In Progress, Done)
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+- Search tasks by title
 
-### `npm run eject`
+- Persist tasks in localStorage (load on startup, save on change)
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Responsive and accessible UI
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+- User feedback via toast notifications
+``````
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+## **💡 Key Decisions**
+``````
+- Component separation: Each major UI part (TaskCard, AddTaskForm, DeleteModal) is in its own file for readability and reusability.
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+- LocalStorage for persistence: Simple solution for a front-end only app, ensures tasks remain after page reloads.
 
-## Learn More
+- Toast notifications: Improves UX by giving immediate feedback on add, edit, and delete actions.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+- State management with React hooks: useState and useEffect keep logic simple without introducing Redux.
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+- Search and filtering: Only filters tasks by title to keep it lightweight.
+``````
+## **⚡ Improvements With More Time**
+``````
+- Drag & Drop: Fully implement drag & drop for reordering tasks within columns using @dnd-kit.
 
-### Code Splitting
+- Backend integration: Save tasks to a server or database for multi-device sync.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+- User authentication: Allow multiple users to manage their own boards.
 
-### Analyzing the Bundle Size
+- Task due dates and reminders: Add deadlines and notifications.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+- Undo delete: Allow users to undo accidental task deletions.
 
-### Making a Progressive Web App
+- Better styling & animations: Improve UI/UX with subtle transitions and responsive design.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- Unit tests: Add tests for components and utility functions for maintainability.
+``````
 
-### Advanced Configuration
+## **📝 Notes**
+``````
+This project is a front-end only prototype, designed to demonstrate React skills, state management, component design, and UX considerations.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Works on modern browsers with localStorage support.
+``````
